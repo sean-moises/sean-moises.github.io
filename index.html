@@ -269,7 +269,7 @@
           sean.moises@mail.utoronto.ca
         </a>
         <div class="flex flex-wrap items-center gap-6 text-sm font-semibold text-navy">
-          <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" class="hover:text-rust">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/sean-issel-moises-8b93252a5/" target="_blank" rel="noopener noreferrer" class="hover:text-rust">LinkedIn ↗</a>
           <a href="https://github.com/your-handle" target="_blank" rel="noopener noreferrer" class="hover:text-rust">GitHub ↗</a>
         </div>
       </div>
@@ -339,23 +339,5 @@
       </a>
     `;
 
-    // Effects Toggle + Reveal
-    let fxOn = true;
-    function setFx(on) {
-      fxOn = on;
-      document.body.classList.toggle('effects-off', !on);
-      document.getElementById('effects-label').textContent = on ? 'ON' : 'OFF';
-      document.getElementById('effects-label-mobile').textContent = on ? 'ON' : 'OFF';
-      document.getElementById('effects-track').classList.toggle('bg-rust', on);
-      document.getElementById('effects-track').classList.toggle('bg-white/25', !on);
-      document.getElementById('effects-knob').style.transform = on ? 'translateX(17px)' : 'translateX(2px)';
-    }
-    document.getElementById('effects-toggle').addEventListener('click', () => setFx(!fxOn));
-    document.getElementById('effects-toggle-mobile').addEventListener('click', () => setFx(!fxOn));
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
-
-    const obs = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-  </script>
 </body>
 </html>
