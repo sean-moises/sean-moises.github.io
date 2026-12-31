@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Sean Issel B. Moises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: { DEFAULT: '#0d1526', light: '#142038', deep: '#090f1d' }, rust: { DEFAULT: '#c84b28', hover: '#a93d1f' }, surface: '#f6f7f9', hairline: '#e2e6ed' },
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; color: #0d1526; background: #ffffff; }
+    .blueprint-grid { background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 96px 96px; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #c84b28; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="font-semibold text-[15px] text-white tracking-tight">Sean Moises</a>
+      <div class="hidden md:flex items-center gap-7">
+        <nav class="flex items-center gap-7 text-[14px] text-white/80">
+          <a href="./index.html" class="nav-link hover:text-white">Home</a>
+          <a href="./experience.html" class="nav-link hover:text-white">Experience</a>
+          <a href="./projects.html" class="nav-link active text-white">Projects</a>
+          <a href="./certifications.html" class="nav-link hover:text-white">Certifications</a>
+        </nav>
+        <button id="open-drawer-btn" type="button" class="px-4 py-1.5 rounded-full bg-rust hover:bg-rust-hover text-white text-xs font-semibold transition-colors">
+          + Add Project
+        </button>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded border border-white/15 text-white">Menu</button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-navy-deep px-5 py-4 space-y-2">
+      <a href="./index.html" class="block py-2 text-white/85">Home</a>
+      <a href="./experience.html" class="block py-2 text-white/85">Experience</a>
+      <a href="./projects.html" class="block py-2 text-rust font-medium">Projects</a>
+      <a href="./certifications.html" class="block py-2 text-white/85">Certifications</a>
+    </div>
+  </header>
+
+  <section class="bg-navy blueprint-grid text-white py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-rust font-semibold mb-3">03 — Archive</p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">Projects</h1>
+        <p class="text-white/70 max-w-2xl text-lg leading-relaxed">
+          Filter builds, click any card to open <code class="font-mono text-rust">project-detail.html?id=...</code>, or add new projects saved in your browser.
+        </p>
+      </div>
+      <button id="open-drawer-btn-hero" type="button" class="self-start md:self-auto px-5 py-3 rounded-full bg-rust hover:bg-rust-hover text-white font-semibold text-sm shrink-0">
+        + Add Project / JSON
+      </button>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-hairline">
+        <div id="filter-pills" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <button id="export-json-btn" type="button" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-rust text-navy">Copy PROJECTS JSON</button>
+          <button id="reset-custom-btn" type="button" class="px-3 py-1.5 rounded border border-hairline bg-white hover:border-navy text-slate-600">Reset Custom</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Add Project / JSON Drawer -->
+  <div id="project-drawer" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[1px] justify-end">
+    <div class="w-full max-w-lg bg-white h-full overflow-y-auto p-6 sm:p-8 border-l border-hairline flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-hairline mb-6">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-rust font-semibold">localStorage Builder</p>
+            <h2 class="text-2xl font-bold text-navy">Add New Project</h2>
+          </div>
+          <button id="close-drawer-btn" type="button" class="px-3 py-1 rounded border border-hairline text-sm">Close</button>
+        </div>
+
+        <form id="add-project-form" class="space-y-4 text-sm">
+          <div>
+            <label class="block font-mono text-xs text-slate-600 mb-1">Project Title *</label>
+            <input name="title" required placeholder="e.g., Cold-Flow Nozzle Test Stand" class="w-full border border-hairline px-3.5 py-2.5 rounded-sm focus:outline-none focus:border-rust" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-xs text-slate-600 mb-1">Category</label>
+              <select name="category" class="w-full border border-hairline px-3 py-2.5 rounded-sm bg-white">
+                <option value="Aerospace">Aerospace</option>
+                <option value="Mechanical Design">Mechanical Design</option>
+                <option value="Prototyping">Prototyping</option>
+                <option value="Machining">Machining</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-slate-600 mb-1">Mesh Type</label>
+              <select name="meshType" class="w-full border border-hairline px-3 py-2.5 rounded-sm bg-white">
+                <option value="nosecone">Nose Cone / Rocket</option>
+                <option value="gear">Gearbox / Drivetrain</option>
+                <option value="drone">Quadcopter Frame</option>
+                <option value="piston">Machined Cylinder</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-600 mb-1">Timeline</label>
+            <input name="timeline" value="2026" class="w-full border border-hairline px-3.5 py-2.5 rounded-sm" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-600 mb-1">Short Summary *</label>
+            <textarea name="summary" required rows="3" placeholder="1-2 sentence technical overview..." class="w-full border border-hairline px-3.5 py-2.5 rounded-sm"></textarea>
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-600 mb-1">Problem Statement</label>
+            <textarea name="problemStatement" rows="2" placeholder="Engineering constraint or failure mode..." class="w-full border border-hairline px-3.5 py-2.5 rounded-sm"></textarea>
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-600 mb-1">Calculations &amp; Testing Notes</label>
+            <textarea name="calculations" rows="2" placeholder="Key ratios, loads, or test results..." class="w-full border border-hairline px-3.5 py-2.5 rounded-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-navy hover:bg-rust text-white font-semibold transition-colors">
+            Save Project to Portfolio
+          </button>
+        </form>
+      </div>
+      <p id="drawer-status" class="font-mono text-xs text-rust mt-4"></p>
+    </div>
+  </div>
+
+  <footer class="bg-navy text-white border-t border-white/10 py-10 px-5 sm:px-8 text-xs text-white/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 font-mono">
+      <span>© 2026 Sean Issel B. Moises</span>
+      <div class="flex gap-5">
+        <a href="./index.html" class="hover:text-rust">index.html</a>
+        <a href="./experience.html" class="hover:text-rust">experience.html</a>
+        <a href="./projects.html" class="text-rust">projects.html</a>
+        <a href="./certifications.html" class="hover:text-rust">certifications.html</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'portfolio_custom_projects_v1';
+    const DEFAULT_PROJECTS = [
+      { id: 'dimpled-nose-cone', category: 'Aerospace', categoryLabel: 'UTAT Rocketry · Aerodynamics', title: 'Dimpled Rocket Nose Cone Investigation', timeline: 'Sep 2026 – Present', summary: 'SolidWorks CAD modeling and CFD research exploring controlled surface dimples to trip the boundary layer and reduce drag.', meshType: 'nosecone' },
+      { id: 'litt-transmission', category: 'Mechanical Design', categoryLabel: 'MIE243 · Drivetrain Design', title: 'Simplified 5-Speed Manual Transmission (LITT)', timeline: 'Fall 2026', summary: 'Functional 6-ratio manual transmission (2.7:1 down to 1:1 & reverse) with dog clutches, splined shaft, and Nylon 101 parts.', meshType: 'gear' },
+      { id: 'custom-drone', category: 'Prototyping', categoryLabel: 'Personal Hardware · FDM', title: 'Custom 3D-Printed Quadcopter Drone', timeline: 'Sep 2026 – Present', summary: 'Ground-up FDM 3D-printed quadcopter chassis engineered for lightweight rigidity, modular arms, and clean routing.', meshType: 'drone' },
+      { id: 'machined-piston', category: 'Machining', categoryLabel: 'University Machine Shop', title: 'Precision Machined Piston Cylinder', timeline: '2026', summary: 'Manual milling and engine lathe fabrication from technical drawings, holding tight tolerances and smooth sliding fits.', meshType: 'piston' }
+    ];
+
+    let activeFilter = 'All';
+
+    function loadProjects() {
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return [...DEFAULT_PROJECTS, ...custom];
+      } catch (e) { return DEFAULT_PROJECTS; }
+    }
+
+    function renderGrid() {
+      const cats = ['All', 'Aerospace', 'Mechanical Design', 'Prototyping', 'Machining'];
+      document.getElementById('filter-pills').innerHTML = cats.map(c => `
+        <button type="button" data-cat="${c}" class="px-4 py-1.5 rounded-full text-xs font-mono font-medium border transition-colors ${activeFilter === c ? 'bg-navy text-white border-navy' : 'bg-white text-slate-600 border-hairline hover:border-rust hover:text-rust'}">${c}</button>
+      `).join('');
+      document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { activeFilter = b.dataset.cat; renderGrid(); }));
+
+      const all = loadProjects();
+      const list = activeFilter === 'All' ? all : all.filter(p => p.category === activeFilter);
+      document.getElementById('projects-grid').innerHTML = list.map((p, i) => `
+        <a href="./project-detail.html?id=${encodeURIComponent(p.id)}" class="group border border-hairline bg-white hover:border-rust transition-colors flex flex-col">
+          <div class="relative aspect-[16/10] bg-navy-deep border-b border-hairline flex items-center justify-center text-white/80 font-mono text-xs">
+            <span class="absolute top-3 right-3 px-2 py-0.5 bg-navy text-white text-[10px]">${String(i + 1).padStart(2, '0')}</span>
+            <span>MESH: ${(p.meshType || 'gear').toUpperCase()}</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-rust font-semibold mb-2">${p.categoryLabel || p.category}</p>
+            <h2 class="text-xl font-bold text-navy group-hover:text-rust mb-2 leading-snug">${p.title}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1">${p.summary}</p>
+            <div class="flex items-center justify-between text-xs pt-3 border-t border-hairline">
+              <span class="font-semibold text-navy group-hover:text-rust">Read more →</span>
+              <span class="font-mono text-slate-400">${p.timeline || '2026'}</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    const drawer = document.getElementById('project-drawer');
+    const openDrawer = () => { drawer.classList.remove('hidden'); drawer.classList.add('flex'); };
+    const closeDrawer = () => { drawer.classList.add('hidden'); drawer.classList.remove('flex'); };
+    document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+    document.getElementById('open-drawer-btn-hero').addEventListener('click', openDrawer);
+    document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+
+    document.getElementById('add-project-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const title = String(fd.get('title') || '').trim();
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('project-' + Date.now());
+      const newProj = {
+        id: slug,
+        category: fd.get('category'),
+        categoryLabel: fd.get('category') + ' · Custom Entry',
+        title,
+        timeline: fd.get('timeline') || '2026',
+        meshType: fd.get('meshType') || 'gear',
+        summary: String(fd.get('summary') || '').trim(),
+        problemStatement: String(fd.get('problemStatement') || '').trim(),
+        calculations: String(fd.get('calculations') || '').trim()
+      };
+      const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      custom.push(newProj);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(custom));
+      e.target.reset();
+      document.getElementById('drawer-status').textContent = 'Saved! Opening in grid...';
+      renderGrid();
+      setTimeout(() => { closeDrawer(); document.getElementById('drawer-status').textContent = ''; }, 500);
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const json = JSON.stringify(loadProjects(), null, 2);
+      const ta = document.createElement('textarea');
+      ta.value = json;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      alert('Copied PROJECTS JSON to clipboard.');
+    });
+
+    document.getElementById('reset-custom-btn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderGrid();
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+    renderGrid();
+  </script>
+</body>
+</html>

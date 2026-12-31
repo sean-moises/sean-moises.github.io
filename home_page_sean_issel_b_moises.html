@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sean Issel B. Moises — Mechanical Engineering Portfolio</title>
+  <meta name="description" content="Mechanical Engineering portfolio of Sean Issel B. Moises (University of Toronto)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0d1526', light: '#142038', deep: '#090f1d' },
+            rust: { DEFAULT: '#c84b28', hover: '#a93d1f' },
+            surface: '#f6f7f9',
+            hairline: '#e2e6ed'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; color: #0d1526; background: #ffffff; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; overflow-x: hidden; }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+      background-position: -1px -1px;
+    }
+    .hero-glow { background: radial-gradient(circle at 78% 45%, rgba(200,75,40,0.13) 0%, rgba(13,21,38,0) 54%); }
+    body.effects-off .blueprint-grid, body.effects-off .hero-glow { background-image: none !important; background: none !important; }
+    body.effects-off .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    body.effects-off .fx-zoom { transition: none !important; transform: none !important; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #c84b28; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+    .projects-scroll::-webkit-scrollbar { height: 6px; }
+    .projects-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 999px; }
+    .projects-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.24); border-radius: 999px; }
+    .projects-scroll::-webkit-scrollbar-thumb:hover { background: #c84b28; }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3 text-white hover:opacity-90 transition-opacity shrink-0">
+        <span class="w-8 h-8 rounded-full border border-white/25 bg-white/5 flex items-center justify-center">
+          <svg class="w-4 h-4 text-rust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M19.07 4.93l-2.12 2.12m-9.9 9.9l-2.12 2.12" />
+          </svg>
+        </span>
+        <span class="font-semibold text-[15px] tracking-tight">Sean Moises</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7">
+        <nav class="flex items-center gap-7 text-[14px] text-white/80" aria-label="Primary">
+          <a href="./index.html" class="nav-link active text-white">Home</a>
+          <a href="./experience.html" class="nav-link hover:text-white transition-colors">Experience</a>
+          <a href="./projects.html" class="nav-link hover:text-white transition-colors">Projects</a>
+          <a href="./certifications.html" class="nav-link hover:text-white transition-colors">Certifications</a>
+        </nav>
+        <button id="effects-toggle" type="button" role="switch" aria-checked="true"
+                class="flex items-center gap-2 pl-3 pr-2 py-1 rounded-full border border-white/20 bg-white/5 hover:border-white/35 transition-colors text-[12px] font-mono text-white/90">
+          <span>Effects</span>
+          <span id="effects-label" class="font-semibold text-white">ON</span>
+          <span id="effects-track" class="relative w-8 h-4 rounded-full bg-rust transition-colors inline-flex items-center">
+            <span id="effects-knob" class="w-3 h-3 rounded-full bg-white shadow transform translate-x-[17px] transition-transform"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="flex md:hidden items-center gap-2.5">
+        <button id="effects-toggle-mobile" type="button" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/5 text-[11px] font-mono text-white/90">
+          FX: <span id="effects-label-mobile">ON</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="p-2 rounded-md border border-white/15 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-navy-deep px-5 py-4 space-y-2">
+      <a href="./index.html" class="block py-2 text-[15px] text-rust font-medium">Home</a>
+      <a href="./experience.html" class="block py-2 text-[15px] text-white/85 hover:text-rust">Experience</a>
+      <a href="./projects.html" class="block py-2 text-[15px] text-white/85 hover:text-rust">Projects</a>
+      <a href="./certifications.html" class="block py-2 text-[15px] text-white/85 hover:text-rust">Certifications</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-navy blueprint-grid relative overflow-hidden border-b border-white/10">
+      <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-rust font-semibold mb-5">
+            MECHANICAL ENGINEERING · UNIVERSITY OF TORONTO
+          </p>
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-white leading-[1.05] mb-6">
+            Sean Issel B. Moises
+          </h1>
+          <p class="text-lg sm:text-xl text-white/75 leading-relaxed max-w-2xl mb-10">
+            I design aerospace geometries, mechanical drivetrains, and hardware—checking them with analysis before prototyping and testing them.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="./projects.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rust hover:bg-rust-hover text-white font-semibold text-sm transition-colors">
+              See my projects <span>→</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/30 hover:border-white text-white font-semibold text-sm transition-colors">
+              Get in touch
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
+          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 border-2 border-rust/50 bg-navy-deep shadow-2xl">
+            <div class="w-full h-full rounded-full overflow-hidden border border-white/15 flex flex-col items-center justify-center bg-navy-light text-white p-6 text-center">
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-rust mb-2">U of T</span>
+              <span class="text-5xl font-extrabold tracking-tight">SM</span>
+              <span class="font-mono text-[10px] text-white/50 mt-2">Add portrait.jpg in repo</span>
+            </div>
+          </div>
+          <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50 text-center lg:text-right">
+            University of Toronto · Faculty of Applied Science &amp; Engineering
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 About -->
+    <section class="bg-white py-20 sm:py-24 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex items-baseline gap-3 mb-10">
+          <span class="font-mono text-xs font-semibold text-rust">01</span>
+          <h2 class="text-3xl font-bold tracking-tight text-navy">About</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+          <div class="lg:col-span-7 space-y-5 text-[16px] leading-[1.78] text-slate-700">
+            <p>I am a Mechanical Engineering undergraduate at the University of Toronto focused on turning analytical design into physical, tested hardware. My work bridges parametric CAD modeling, CFD/FEA preparation, and hands-on machine shop fabrication.</p>
+            <p>Currently, I contribute to the University of Toronto Aerospace Team (UTAT) Rocketry division, modeling nose cone geometries and parametric fin assemblies. Outside of design teams, I build independent quadcopter airframes and complete precision machining projects from technical drawings.</p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 border border-hairline bg-surface">
+            <div class="p-5 border-b sm:border-r border-hairline">
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 mb-1.5">Program</p>
+              <p class="text-sm font-medium text-navy">B.Sc. Mechanical Engineering, University of Toronto</p>
+            </div>
+            <div class="p-5 border-b border-hairline">
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 mb-1.5">Currently</p>
+              <p class="text-sm font-medium text-navy">UTAT Rocketry &amp; Independent Drone Prototyping</p>
+            </div>
+            <div class="p-5 border-b sm:border-b-0 sm:border-r border-hairline">
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 mb-1.5">Focus</p>
+              <p class="text-sm font-medium text-navy">Aerospace, CAD, FDM Prototyping, FEA/CFD</p>
+            </div>
+            <div class="p-5">
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 mb-1.5">Contact</p>
+              <p class="text-sm space-y-1">
+                <a href="mailto:sean.moises@mail.utoronto.ca" class="block text-rust font-medium hover:underline break-all">sean.moises@mail.utoronto.ca</a>
+                <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" class="block text-navy hover:text-rust font-medium">LinkedIn →</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Highlights -->
+    <section class="bg-surface py-20 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex items-baseline gap-3 mb-10">
+          <span class="font-mono text-xs font-semibold text-rust">02</span>
+          <h2 class="text-3xl font-bold tracking-tight text-navy">Highlights</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <div class="bg-white border border-hairline p-6">
+            <div class="flex items-baseline gap-2 mb-3"><span class="text-4xl font-extrabold text-navy">6</span><span class="font-mono text-xs text-rust font-semibold">ratios</span></div>
+            <p class="text-sm text-slate-600 leading-relaxed">MIE243 LITT 5-speed transmission (2.7:1 down to 1:1 &amp; reverse)</p>
+          </div>
+          <div class="bg-white border border-hairline p-6">
+            <div class="flex items-baseline gap-2 mb-3"><span class="text-4xl font-extrabold text-navy">2+</span><span class="font-mono text-xs text-rust font-semibold">builds</span></div>
+            <p class="text-sm text-slate-600 leading-relaxed">Active aerospace &amp; hardware projects (UTAT Rocketry &amp; custom drone)</p>
+          </div>
+          <div class="bg-white border border-hairline p-6">
+            <div class="flex items-baseline gap-2 mb-3"><span class="text-4xl font-extrabold text-navy">CSWA</span><span class="font-mono text-xs text-rust font-semibold">SolidWorks</span></div>
+            <p class="text-sm text-slate-600 leading-relaxed">Certified SolidWorks Associate plus MATLAB OnRamp credential</p>
+          </div>
+          <div class="bg-white border border-hairline p-6">
+            <div class="flex items-baseline gap-2 mb-3"><span class="text-4xl font-extrabold text-navy">2027</span><span class="font-mono text-xs text-rust font-semibold">target</span></div>
+            <p class="text-sm text-slate-600 leading-relaxed">Seeking Summer 2027 aerospace &amp; mechanical engineering internships</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Selected Projects Strip -->
+    <section class="bg-navy blueprint-grid text-white py-20 sm:py-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-xs font-semibold text-rust">03</span>
+            <h2 class="text-3xl font-bold tracking-tight text-white">Selected projects</h2>
+          </div>
+          <div id="strip-progress" class="flex items-center gap-3 font-mono text-xs text-white/60">
+            <span>01</span>
+            <span class="w-16 h-[2px] bg-white/15 relative overflow-hidden">
+              <span class="absolute left-0 top-0 bottom-0 w-1/2 bg-rust"></span>
+            </span>
+            <span id="strip-total">04</span>
+          </div>
+        </div>
+
+        <div id="home-projects-strip" class="projects-scroll flex gap-6 overflow-x-auto pb-5 snap-x snap-mandatory"></div>
+      </div>
+    </section>
+
+    <!-- 04 Experience Rows -->
+    <section class="bg-white py-20 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-xs font-semibold text-rust">04</span>
+            <h2 class="text-3xl font-bold tracking-tight text-navy">Experience</h2>
+          </div>
+          <a href="./experience.html" class="text-sm font-semibold text-navy hover:text-rust transition-colors">All experience →</a>
+        </div>
+        <div class="divide-y divide-hairline border-y border-hairline reveal">
+          <a href="./experience.html#exp-utat" class="group py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline hover:bg-surface/70 px-3 -mx-3 transition-colors">
+            <div class="md:col-span-5"><h3 class="text-[17px] font-bold text-navy group-hover:text-rust">University of Toronto Aerospace Team (UTAT)</h3><p class="text-sm text-slate-500">Rocketry Sub-Team Member</p></div>
+            <div class="md:col-span-5 text-sm text-slate-600">Aerodynamic CAD modeling, parametric fin assemblies, and ANSYS CFD preparation.</div>
+            <div class="md:col-span-2 md:text-right font-mono text-xs text-slate-500">Sep 2026 – Present</div>
+          </a>
+          <a href="./experience.html#exp-mie243" class="group py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline hover:bg-surface/70 px-3 -mx-3 transition-colors">
+            <div class="md:col-span-5"><h3 class="text-[17px] font-bold text-navy group-hover:text-rust">MIE243 Mechanical Engineering Design</h3><p class="text-sm text-slate-500">Mechanical Design Team Member</p></div>
+            <div class="md:col-span-5 text-sm text-slate-600">Co-designed and prototyped the 6-ratio LITT 5-speed transmission in Nylon 101.</div>
+            <div class="md:col-span-2 md:text-right font-mono text-xs text-slate-500">Fall 2026</div>
+          </a>
+          <a href="./experience.html#exp-machining" class="group py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline hover:bg-surface/70 px-3 -mx-3 transition-colors">
+            <div class="md:col-span-5"><h3 class="text-[17px] font-bold text-navy group-hover:text-rust">University Machine Shop &amp; Labs</h3><p class="text-sm text-slate-500">Precision Fabrication &amp; LabVIEW DAQ</p></div>
+            <div class="md:col-span-5 text-sm text-slate-600">Manual milling, engine lathe work, galvanic corrosion, and pneumatic transients.</div>
+            <div class="md:col-span-2 md:text-right font-mono text-xs text-slate-500">2026</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Contact -->
+    <section id="contact" class="bg-surface py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex items-baseline gap-3 mb-6">
+          <span class="font-mono text-xs font-semibold text-rust">05</span>
+          <h2 class="text-3xl font-bold tracking-tight text-navy">Contact</h2>
+        </div>
+        <p class="text-base text-slate-600 mb-5 max-w-xl">Email is the best way to reach me regarding Summer 2027 aerospace and mechanical engineering internships.</p>
+        <a href="mailto:sean.moises@mail.utoronto.ca" class="inline-block text-2xl sm:text-4xl font-extrabold tracking-tight text-rust hover:text-rust-hover underline decoration-rust/30 underline-offset-8 break-all mb-5">
+          sean.moises@mail.utoronto.ca
+        </a>
+        <div class="flex flex-wrap items-center gap-6 text-sm font-semibold text-navy">
+          <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" class="hover:text-rust">LinkedIn ↗</a>
+          <a href="https://github.com/your-handle" target="_blank" rel="noopener noreferrer" class="hover:text-rust">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
+      <div>
+        <p class="text-white font-semibold text-sm">Sean Issel B. Moises</p>
+        <p class="font-mono mt-1">© 2026 · University of Toronto Mechanical Engineering</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="./index.html" class="hover:text-rust">index.html</a>
+        <a href="./experience.html" class="hover:text-rust">experience.html</a>
+        <a href="./projects.html" class="hover:text-rust">projects.html</a>
+        <a href="./certifications.html" class="hover:text-rust">certifications.html</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'portfolio_custom_projects_v1';
+    const DEFAULT_PROJECTS = [
+      { id: 'dimpled-nose-cone', index: '01', category: 'Aerospace', categoryLabel: 'UTAT Rocketry · Aerodynamics', title: 'Dimpled Rocket Nose Cone Investigation', timeline: 'Sep 2026 – Present', summary: 'SolidWorks CAD modeling and CFD research exploring controlled surface dimples to trip the boundary layer and reduce drag.', meshType: 'nosecone' },
+      { id: 'litt-transmission', index: '02', category: 'Mechanical Design', categoryLabel: 'MIE243 · Drivetrain Design', title: 'Simplified 5-Speed Manual Transmission (LITT)', timeline: 'Fall 2026', summary: 'Functional 6-ratio manual transmission (2.7:1 down to 1:1 & reverse) with dog clutches, splined shaft, and Nylon 101 parts.', meshType: 'gear' },
+      { id: 'custom-drone', index: '03', category: 'Prototyping', categoryLabel: 'Personal Hardware · FDM', title: 'Custom 3D-Printed Quadcopter Drone', timeline: 'Sep 2026 – Present', summary: 'Ground-up FDM 3D-printed quadcopter chassis engineered for lightweight rigidity, modular arms, and clean routing.', meshType: 'drone' },
+      { id: 'machined-piston', index: '04', category: 'Machining', categoryLabel: 'University Machine Shop', title: 'Precision Machined Piston Cylinder', timeline: '2026', summary: 'Manual milling and engine lathe fabrication from technical drawings, holding tight tolerances and smooth sliding fits.', meshType: 'piston' }
+    ];
+
+    function getAllProjects() {
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return [...DEFAULT_PROJECTS, ...custom];
+      } catch (e) { return DEFAULT_PROJECTS; }
+    }
+
+    function schematic(type) {
+      const accent = '#c84b28';
+      if (type === 'nosecone') return `<svg viewBox="0 0 480 280" class="w-full h-full fx-zoom transition-transform duration-500"><rect width="480" height="280" fill="#090f1d"/><line x1="32" y1="140" x2="448" y2="140" stroke="#64748b" stroke-dasharray="8 4 2 4"/><path d="M 80 140 Q 190 66 340 66 L 415 66 L 415 214 L 340 214 Q 190 214 80 140 Z" fill="rgba(255,255,255,0.03)" stroke="#e2e8f0" stroke-width="2"/><circle cx="240" cy="140" r="6" fill="none" stroke="${accent}" stroke-width="1.5"/><circle cx="285" cy="112" r="5" fill="none" stroke="${accent}" stroke-width="1.3"/><circle cx="285" cy="168" r="5" fill="none" stroke="${accent}" stroke-width="1.3"/></svg>`;
+      if (type === 'gear') return `<svg viewBox="0 0 480 280" class="w-full h-full fx-zoom transition-transform duration-500"><rect width="480" height="280" fill="#090f1d"/><rect x="64" y="100" width="352" height="16" fill="#142038" stroke="#e2e8f0" stroke-width="1.5"/><rect x="112" y="180" width="256" height="16" fill="#142038" stroke="#e2e8f0" stroke-width="1.5"/><rect x="140" y="76" width="22" height="132" fill="#0d1526" stroke="#e2e8f0" stroke-width="1.5"/><rect x="210" y="88" width="26" height="32" fill="rgba(200,75,40,0.25)" stroke="${accent}" stroke-width="1.8"/><rect x="310" y="72" width="22" height="140" fill="#0d1526" stroke="#e2e8f0" stroke-width="1.5"/></svg>`;
+      if (type === 'drone') return `<svg viewBox="0 0 480 280" class="w-full h-full fx-zoom transition-transform duration-500"><rect width="480" height="280" fill="#090f1d"/><line x1="115" y1="62" x2="365" y2="218" stroke="#e2e8f0" stroke-width="2"/><line x1="365" y1="62" x2="115" y2="218" stroke="#e2e8f0" stroke-width="2"/><rect x="198" y="100" width="84" height="80" rx="8" fill="#0d1526" stroke="#e2e8f0" stroke-width="2"/><circle cx="115" cy="62" r="24" fill="none" stroke="${accent}" stroke-dasharray="4 3"/><circle cx="365" cy="62" r="24" fill="none" stroke="${accent}" stroke-dasharray="4 3"/><circle cx="115" cy="218" r="24" fill="none" stroke="${accent}" stroke-dasharray="4 3"/><circle cx="365" cy="218" r="24" fill="none" stroke="${accent}" stroke-dasharray="4 3"/></svg>`;
+      return `<svg viewBox="0 0 480 280" class="w-full h-full fx-zoom transition-transform duration-500"><rect width="480" height="280" fill="#090f1d"/><rect x="150" y="42" width="180" height="190" fill="#142038" stroke="#e2e8f0" stroke-width="2"/><rect x="180" y="78" width="120" height="80" fill="#090f1d" stroke="${accent}" stroke-width="1.8"/><circle cx="240" cy="134" r="11" fill="#090f1d" stroke="#e2e8f0" stroke-width="1.5"/></svg>`;
+    }
+
+    const projects = getAllProjects();
+    const strip = document.getElementById('home-projects-strip');
+    document.getElementById('strip-total').textContent = String(projects.length).padStart(2, '0');
+    strip.innerHTML = projects.map((p, idx) => `
+      <a href="./project-detail.html?id=${encodeURIComponent(p.id)}" class="group snap-start shrink-0 w-[300px] sm:w-[340px] bg-navy-light border border-white/12 hover:border-rust/70 transition-colors flex flex-col">
+        <div class="relative aspect-[16/10] border-b border-white/10 overflow-hidden">
+          <span class="absolute top-3 right-3 z-10 px-2 py-0.5 bg-navy/85 border border-white/15 font-mono text-[10px] text-white">${String(idx + 1).padStart(2, '0')}</span>
+          ${schematic(p.meshType || 'gear')}
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-rust font-semibold mb-2">${p.categoryLabel || p.category}</p>
+          <h3 class="text-lg font-bold text-white leading-snug mb-2 group-hover:text-rust transition-colors">${p.title}</h3>
+          <p class="text-sm text-white/65 leading-relaxed mb-5 flex-1">${p.summary}</p>
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-rust">Read more <span>→</span></span>
+        </div>
+      </a>
+    `).join('') + `
+      <a href="./projects.html" class="group snap-start shrink-0 w-[260px] bg-navy-deep border border-dashed border-white/25 hover:border-rust flex flex-col justify-center p-8 transition-colors">
+        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-rust mb-2">Archive &amp; Builder</p>
+        <h3 class="text-2xl font-bold text-white mb-2">All projects →</h3>
+        <p class="text-sm text-white/60 leading-relaxed">Filter builds, add custom projects on the fly, and export JSON.</p>
+      </a>
+    `;
+
+    // Effects Toggle + Reveal
+    let fxOn = true;
+    function setFx(on) {
+      fxOn = on;
+      document.body.classList.toggle('effects-off', !on);
+      document.getElementById('effects-label').textContent = on ? 'ON' : 'OFF';
+      document.getElementById('effects-label-mobile').textContent = on ? 'ON' : 'OFF';
+      document.getElementById('effects-track').classList.toggle('bg-rust', on);
+      document.getElementById('effects-track').classList.toggle('bg-white/25', !on);
+      document.getElementById('effects-knob').style.transform = on ? 'translateX(17px)' : 'translateX(2px)';
+    }
+    document.getElementById('effects-toggle').addEventListener('click', () => setFx(!fxOn));
+    document.getElementById('effects-toggle-mobile').addEventListener('click', () => setFx(!fxOn));
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+
+    const obs = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

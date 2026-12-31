@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications — Sean Issel B. Moises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: { DEFAULT: '#0d1526', light: '#142038', deep: '#090f1d' }, rust: { DEFAULT: '#c84b28', hover: '#a93d1f' }, surface: '#f6f7f9', hairline: '#e2e6ed' },
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; color: #0d1526; background: #ffffff; }
+    .blueprint-grid { background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 96px 96px; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #c84b28; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+    .rail-link.active { color: #c84b28; border-left-color: #c84b28; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="font-semibold text-[15px] text-white tracking-tight">Sean Moises</a>
+      <nav class="flex items-center gap-7 text-[14px] text-white/80">
+        <a href="./index.html" class="nav-link hover:text-white">Home</a>
+        <a href="./experience.html" class="nav-link hover:text-white">Experience</a>
+        <a href="./projects.html" class="nav-link hover:text-white">Projects</a>
+        <a href="./certifications.html" class="nav-link active text-white">Certifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bg-navy blueprint-grid text-white py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-rust font-semibold mb-3">Credentials</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">Certifications</h1>
+      <p class="text-white/70 max-w-2xl text-lg leading-relaxed">
+        SolidWorks CSWA, MATLAB OnRamp, and university shop qualifications with segment score indicators.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="sticky top-24">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">On this page</p>
+          <nav class="flex flex-col space-y-1 text-sm border-l border-hairline">
+            <a href="#cert-cswa" class="rail-link active pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">SolidWorks CSWA</a>
+            <a href="#cert-matlab" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">MATLAB OnRamp</a>
+            <a href="#cert-shop" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">Machine Shop Safety</a>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-10">
+        <article id="cert-cswa" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">Certified SolidWorks Associate (CSWA)</h2>
+            <span class="font-mono text-xs text-slate-500">2026</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">Dassault Systèmes</p>
+          <p class="text-[15px] text-slate-700 leading-relaxed mb-6">Validates core 3D parametric part modeling, assemblies, mates, and engineering drawing fundamentals.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white border border-hairline p-3.5"><div class="flex justify-between text-xs font-mono mb-2"><span>Drafting</span><span class="text-rust font-semibold">100%</span></div><div class="h-1.5 bg-hairline"><div class="h-full bg-navy w-full"></div></div></div>
+            <div class="bg-white border border-hairline p-3.5"><div class="flex justify-between text-xs font-mono mb-2"><span>Part Modeling</span><span class="text-rust font-semibold">100%</span></div><div class="h-1.5 bg-hairline"><div class="h-full bg-navy w-full"></div></div></div>
+            <div class="bg-white border border-hairline p-3.5"><div class="flex justify-between text-xs font-mono mb-2"><span>Assemblies</span><span class="text-rust font-semibold">95%</span></div><div class="h-1.5 bg-hairline"><div class="h-full bg-navy w-[95%]"></div></div></div>
+          </div>
+          <a href="https://www.solidworks.com/certifications/solidworks-cad-design-associate" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-rust font-semibold hover:underline">Verify Credential ↗</a>
+        </article>
+
+        <article id="cert-matlab" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">MATLAB OnRamp</h2>
+            <span class="font-mono text-xs text-slate-500">2026</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">MathWorks</p>
+          <p class="text-[15px] text-slate-700 leading-relaxed mb-6">Foundational scripting, matrix operations, plotting, and engineering data analysis.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white border border-hairline p-3.5"><div class="flex justify-between text-xs font-mono mb-2"><span>Matrices</span><span class="text-rust font-semibold">100%</span></div><div class="h-1.5 bg-hairline"><div class="h-full bg-navy w-full"></div></div></div>
+            <div class="bg-white border border-hairline p-3.5"><div class="flex justify-between text-xs font-mono mb-2"><span>Plotting</span><span class="text-rust font-semibold">100%</span></div><div class="h-1.5 bg-hairline"><div class="h-full bg-navy w-full"></div></div></div>
+            <div class="bg-white border border-hairline p-3.5"><div class="flex justify-between text-xs font-mono mb-2"><span>Scripting</span><span class="text-rust font-semibold">100%</span></div><div class="h-1.5 bg-hairline"><div class="h-full bg-navy w-full"></div></div></div>
+          </div>
+          <a href="https://matlabacademy.mathworks.com" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-rust font-semibold hover:underline">Verify Credential ↗</a>
+        </article>
+
+        <article id="cert-shop" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">Machine Shop Safety &amp; Manual Fabrication</h2>
+            <span class="font-mono text-xs text-slate-500">2026</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">University of Toronto</p>
+          <p class="text-[15px] text-slate-700 leading-relaxed">Qualification covering manual milling, engine lathe safety, workholding, and precision metrology.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-navy text-white border-t border-white/10 py-10 px-5 sm:px-8 text-xs text-white/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 font-mono">
+      <span>© 2026 Sean Issel B. Moises</span>
+      <div class="flex gap-5">
+        <a href="./index.html" class="hover:text-rust">index.html</a>
+        <a href="./experience.html" class="hover:text-rust">experience.html</a>
+        <a href="./projects.html" class="hover:text-rust">projects.html</a>
+        <a href="./certifications.html" class="text-rust">certifications.html</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

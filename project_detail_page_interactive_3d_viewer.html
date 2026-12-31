@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Detail — Sean Issel B. Moises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: { DEFAULT: '#0d1526', light: '#142038', deep: '#090f1d' }, rust: { DEFAULT: '#c84b28', hover: '#a93d1f' }, surface: '#f6f7f9', hairline: '#e2e6ed' },
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; color: #0d1526; background: #ffffff; }
+    .blueprint-grid { background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 96px 96px; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #c84b28; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+    .rail-link.active { color: #c84b28; border-left-color: #c84b28; font-weight: 600; }
+    .mesh-canvas { cursor: grab; touch-action: none; }
+    .mesh-canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="font-semibold text-[15px] text-white tracking-tight">Sean Moises</a>
+      <nav class="flex items-center gap-6 text-[14px] text-white/80">
+        <a href="./index.html" class="nav-link hover:text-white">Home</a>
+        <a href="./experience.html" class="nav-link hover:text-white">Experience</a>
+        <a href="./projects.html" class="nav-link active text-white">Projects</a>
+        <a href="./certifications.html" class="nav-link hover:text-white">Certifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bg-navy blueprint-grid text-white py-14 sm:py-18 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <a href="./projects.html" class="inline-flex items-center gap-2 font-mono text-xs text-white/65 hover:text-rust mb-5">← Back to projects</a>
+      <p id="proj-kicker" class="font-mono text-xs uppercase tracking-[0.16em] text-rust font-semibold mb-2"></p>
+      <h1 id="proj-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 max-w-4xl"></h1>
+      <p id="proj-summary" class="text-white/70 text-base sm:text-lg max-w-3xl leading-relaxed"></p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="sticky top-24">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">On this page</p>
+          <nav class="flex flex-col space-y-1 text-sm border-l border-hairline">
+            <a href="#sec-viewer" class="rail-link active pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">3D Mesh Viewer</a>
+            <a href="#sec-problem" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">Problem &amp; Objectives</a>
+            <a href="#sec-calc" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">Calculations &amp; Testing</a>
+            <a href="#sec-lessons" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">Lessons Learned</a>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-12">
+        <div id="sec-viewer" class="scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <h2 class="text-2xl font-bold text-navy">Interactive 3D Mesh Viewer</h2>
+              <p class="font-mono text-xs text-slate-500">Drag to rotate · scroll to zoom</p>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <button id="stl-toggle-btn" type="button" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-rust text-navy">STL Accent: OFF</button>
+              <button id="reset-view-btn" type="button" class="px-3 py-1.5 rounded border border-hairline bg-white hover:border-navy text-navy">Reset</button>
+              <button id="fullscreen-btn" type="button" class="px-3 py-1.5 rounded border border-hairline bg-white hover:border-navy text-navy">Full screen</button>
+            </div>
+          </div>
+          <div id="viewer-frame" class="w-full h-[340px] sm:h-[420px] border border-navy/20 bg-navy-deep overflow-hidden">
+            <canvas id="mesh-canvas" class="mesh-canvas w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <div id="sec-problem" class="scroll-mt-24 border-t border-hairline pt-8 space-y-3">
+          <h2 class="text-2xl font-bold text-navy">Problem Statement &amp; Design Process</h2>
+          <p id="proj-problem" class="text-[15.5px] leading-relaxed text-slate-700"></p>
+        </div>
+
+        <div id="sec-calc" class="scroll-mt-24 border-t border-hairline pt-8 space-y-3">
+          <h2 class="text-2xl font-bold text-navy">Calculations, FEA &amp; Testing</h2>
+          <p id="proj-calc" class="text-[15.5px] leading-relaxed text-slate-700"></p>
+        </div>
+
+        <div id="sec-lessons" class="scroll-mt-24 bg-surface border-l-4 border-rust p-6">
+          <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-rust font-semibold mb-1.5">Lessons Learned</h2>
+          <p id="proj-lessons" class="text-[15.5px] leading-relaxed text-navy"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = 'portfolio_custom_projects_v1';
+    const DEFAULT_PROJECTS = [
+      { id: 'dimpled-nose-cone', categoryLabel: 'UTAT Rocketry · Aerodynamics', title: 'Dimpled Rocket Nose Cone Investigation', summary: 'SolidWorks CAD modeling and CFD research exploring controlled surface dimples to trip the boundary layer and reduce drag.', meshType: 'nosecone', problemStatement: 'Smooth ogive nose cones can experience early flow separation under certain flight regimes.', calculations: 'Reynolds-number scaling compares dimple depth-to-diameter ratios against a smooth baseline.', lessonsLearned: 'Parametric CAD profiles keep CFD mesh updates repeatable.' },
+      { id: 'litt-transmission', categoryLabel: 'MIE243 · Drivetrain Design', title: 'Simplified 5-Speed Manual Transmission (LITT)', summary: 'Functional 6-ratio manual transmission (2.7:1 down to 1:1 & reverse) with dog clutches, splined shaft, and Nylon 101 parts.', meshType: 'gear', problemStatement: 'Package six discrete gear ratios inside a compact, printable housing with positive engagement.', calculations: 'Verified gear tooth counts and center distances for 2.7:1, 2.3:1, 1.6:1, 1.2:1, 1:1, and 1:1 reverse.', lessonsLearned: 'Accounting for Nylon 101 shrinkage early prevents bore-fit rework.' },
+      { id: 'custom-drone', categoryLabel: 'Personal Hardware · FDM', title: 'Custom 3D-Printed Quadcopter Drone', summary: 'Ground-up FDM 3D-printed quadcopter chassis engineered for lightweight rigidity and modular arms.', meshType: 'drone', problemStatement: 'One-piece printed arms fail catastrophically on hard landings.', calculations: 'Ribbed X-frame arms sized for >2.5:1 thrust-to-weight hovering margin.', lessonsLearned: 'Aligning layer lines with bending axes improves impact survival.' },
+      { id: 'machined-piston', categoryLabel: 'University Machine Shop', title: 'Precision Machined Piston Cylinder', summary: 'Manual milling and engine lathe fabrication from technical drawings.', meshType: 'piston', problemStatement: 'Achieve concentric sliding-fit clearances across multiple setups.', calculations: 'RPM and feed rates set for smooth bore finishing and low-play travel.', lessonsLearned: 'Sequencing operations before cutting stock protects datum alignment.' }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const targetId = params.get('id') || params.get('slug') || 'dimpled-nose-cone';
+    let custom = [];
+    try { custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+    const all = [...DEFAULT_PROJECTS, ...custom];
+    const p = all.find(item => item.id === targetId) || all[0];
+
+    document.title = `${p.title} — Sean Issel B. Moises`;
+    document.getElementById('proj-kicker').textContent = p.categoryLabel || 'Engineering Project';
+    document.getElementById('proj-title').textContent = p.title;
+    document.getElementById('proj-summary').textContent = p.summary;
+    document.getElementById('proj-problem').textContent = p.problemStatement || 'Design constraints, tolerances, and manufacturability requirements documented for this build.';
+    document.getElementById('proj-calc').textContent = p.calculations || 'Hand calculations, simulation setup, and bench validation notes.';
+    document.getElementById('proj-lessons').textContent = p.lessonsLearned || 'Iterate CAD tolerances and test fixtures early.';
+
+    // Interactive 3D Canvas Viewer
+    const canvas = document.getElementById('mesh-canvas');
+    const ctx = canvas.getContext('2d');
+    let rotX = 0.45, rotY = -0.6, zoom = 1.0, dragging = false, lx = 0, ly = 0, stlAccent = false;
+
+    const verts = [], edges = [];
+    const rings = 10, segs = 16;
+    for (let i = 0; i <= rings; i++) {
+      const t = i / rings, x = (t - 0.5) * 2.6, r = Math.sin(t * Math.PI * 0.52) * 0.72;
+      for (let j = 0; j < segs; j++) { const a = (j / segs) * Math.PI * 2; verts.push([x, Math.cos(a) * r, Math.sin(a) * r]); }
+    }
+    for (let i = 0; i <= rings; i++) for (let j = 0; j < segs; j++) {
+      const c = i * segs + j;
+      edges.push([c, i * segs + ((j + 1) % segs)]);
+      if (i < rings) edges.push([c, (i + 1) * segs + j]);
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(canvas.parentElement.clientWidth * dpr);
+      canvas.height = Math.floor(canvas.parentElement.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+    function draw() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.fillStyle = '#090f1d'; ctx.fillRect(0, 0, w, h);
+      const cx = Math.cos(rotX), sx = Math.sin(rotX), cy = Math.cos(rotY), sy = Math.sin(rotY);
+      const scale = Math.min(w, h) * 0.34 * zoom;
+      const proj = verts.map(([x, y, z]) => {
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx, p = 4 / (4.5 - z2);
+        return [w / 2 + x1 * scale * p, h / 2 - y2 * scale * p, z2];
+      });
+      ctx.lineWidth = 1.25;
+      edges.forEach(([a, b], i) => {
+        const pa = proj[a], pb = proj[b];
+        ctx.strokeStyle = (stlAccent && i % 5 === 0) ? 'rgba(200,75,40,0.9)' : 'rgba(226,232,240,0.68)';
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+      });
+    }
+    canvas.addEventListener('mousedown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('mousemove', e => { if (!dragging) return; rotY += (e.clientX - lx) * 0.01; rotX += (e.clientY - ly) * 0.01; lx = e.clientX; ly = e.clientY; draw(); });
+    window.addEventListener('mouseup', () => dragging = false);
+    canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.5, Math.min(2.2, zoom - e.deltaY * 0.001)); draw(); }, { passive: false });
+    document.getElementById('reset-view-btn').addEventListener('click', () => { rotX = 0.45; rotY = -0.6; zoom = 1.0; draw(); });
+    document.getElementById('stl-toggle-btn').addEventListener('click', e => { stlAccent = !stlAccent; e.target.textContent = stlAccent ? 'STL Accent: ON' : 'STL Accent: OFF'; draw(); });
+    document.getElementById('fullscreen-btn').addEventListener('click', () => document.getElementById('viewer-frame').requestFullscreen?.().catch(() => {}));
+    window.addEventListener('resize', resize);
+    resize();
+  </script>
+</body>
+</html>

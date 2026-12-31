@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience — Sean Issel B. Moises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: { DEFAULT: '#0d1526', light: '#142038', deep: '#090f1d' }, rust: { DEFAULT: '#c84b28', hover: '#a93d1f' }, surface: '#f6f7f9', hairline: '#e2e6ed' },
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; color: #0d1526; background: #ffffff; }
+    .blueprint-grid { background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 96px 96px; }
+    body.effects-off .blueprint-grid { background-image: none !important; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #c84b28; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+    .rail-link.active { color: #c84b28; border-left-color: #c84b28; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="font-semibold text-[15px] text-white tracking-tight">Sean Moises</a>
+      <div class="hidden md:flex items-center gap-7">
+        <nav class="flex items-center gap-7 text-[14px] text-white/80">
+          <a href="./index.html" class="nav-link hover:text-white">Home</a>
+          <a href="./experience.html" class="nav-link active text-white">Experience</a>
+          <a href="./projects.html" class="nav-link hover:text-white">Projects</a>
+          <a href="./certifications.html" class="nav-link hover:text-white">Certifications</a>
+        </nav>
+        <button id="effects-toggle" type="button" class="flex items-center gap-2 pl-3 pr-2 py-1 rounded-full border border-white/20 bg-white/5 text-[12px] font-mono text-white/90">
+          <span>Effects</span><span id="effects-label" class="font-semibold">ON</span>
+        </button>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded border border-white/15 text-white">Menu</button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-navy-deep px-5 py-4 space-y-2">
+      <a href="./index.html" class="block py-2 text-white/85">Home</a>
+      <a href="./experience.html" class="block py-2 text-rust font-medium">Experience</a>
+      <a href="./projects.html" class="block py-2 text-white/85">Projects</a>
+      <a href="./certifications.html" class="block py-2 text-white/85">Certifications</a>
+    </div>
+  </header>
+
+  <section class="bg-navy blueprint-grid text-white py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-rust font-semibold mb-3">04 — Background</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">Experience</h1>
+      <p class="text-white/70 max-w-2xl text-lg leading-relaxed">
+        Aerospace design teams, drivetrain engineering coursework, precision shop fabrication, and operational leadership.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="sticky top-24">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">On this page</p>
+          <nav class="flex flex-col space-y-1 text-sm border-l border-hairline">
+            <a href="#exp-utat" data-rail="exp-utat" class="rail-link active pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">UTAT Rocketry</a>
+            <a href="#exp-mie243" data-rail="exp-mie243" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">MIE243 Transmission</a>
+            <a href="#exp-machining" data-rail="exp-machining" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">Precision Machining</a>
+            <a href="#exp-labs" data-rail="exp-labs" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">LabVIEW &amp; Materials Labs</a>
+            <a href="#exp-ops" data-rail="exp-ops" class="rail-link pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-slate-600 hover:text-navy">STEM Club &amp; Operations</a>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-10">
+        <article id="exp-utat" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">University of Toronto Aerospace Team (UTAT)</h2>
+            <span class="font-mono text-xs text-slate-500">Sep 2026 – Present</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">Rocketry Sub-Team Member · Toronto, ON</p>
+          <ul class="space-y-2.5 text-[15px] text-slate-700 list-disc list-inside mb-6">
+            <li>Modeled axisymmetric dimpled nose cone geometries in SolidWorks to investigate boundary-layer tripping and drag reduction.</li>
+            <li>Built a parametric fin assembly in Onshape supporting rapid updates to sweep angle, root chord, and thickness.</li>
+            <li>Prepared watertight geometry for structured ANSYS CFD drag comparisons.</li>
+          </ul>
+          <p class="font-mono text-xs text-slate-500 pt-4 border-t border-hairline"><strong class="text-navy">Tools:</strong> SolidWorks · Onshape · ANSYS CFD</p>
+        </article>
+
+        <article id="exp-mie243" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">MIE243 Mechanical Engineering Design (LITT)</h2>
+            <span class="font-mono text-xs text-slate-500">Fall 2026</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">Mechanical Design Team Member · Toronto, ON</p>
+          <ul class="space-y-2.5 text-[15px] text-slate-700 list-disc list-inside mb-6">
+            <li>Co-designed a simplified 5-speed manual transmission achieving 6 ratios (2.7:1, 2.3:1, 1.6:1, 1.2:1, 1:1, and 1:1 reverse).</li>
+            <li>Engineered dog-clutch engagement collars, splined shaft interfaces, and dimensioned engineering drawings.</li>
+            <li>Validated gear fits and shifting clearance on a Nylon 101 3D-printed prototype.</li>
+          </ul>
+          <p class="font-mono text-xs text-slate-500 pt-4 border-t border-hairline"><strong class="text-navy">Tools:</strong> SolidWorks · Nylon 101 3D Printing · Engineering Drawings</p>
+        </article>
+
+        <article id="exp-machining" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">University Machine Shop Fabrication</h2>
+            <span class="font-mono text-xs text-slate-500">2026</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">Student Machinist · Toronto, ON</p>
+          <ul class="space-y-2.5 text-[15px] text-slate-700 list-disc list-inside mb-6">
+            <li>Executed manual vertical milling, engine lathe turning, boring, and metrology from shop drawings.</li>
+            <li>Maintained strict machine shop safety and concentricity datums across multi-setup operations.</li>
+          </ul>
+          <p class="font-mono text-xs text-slate-500 pt-4 border-t border-hairline"><strong class="text-navy">Tools:</strong> Manual Milling · Engine Lathe · Micrometers &amp; Dial Indicators</p>
+        </article>
+
+        <article id="exp-labs" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">Undergraduate Engineering Laboratories</h2>
+            <span class="font-mono text-xs text-slate-500">Nov 2026</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">Lab Investigator · Toronto, ON</p>
+          <ul class="space-y-2.5 text-[15px] text-slate-700 list-disc list-inside mb-6">
+            <li>Tested galvanic corrosion across copper, brass, stainless steel, tin, and zinc in NaCl solution.</li>
+            <li>Logged transient pressure and temperature profiles during pneumatic air-release trials using LabVIEW.</li>
+          </ul>
+          <p class="font-mono text-xs text-slate-500 pt-4 border-t border-hairline"><strong class="text-navy">Tools:</strong> LabVIEW DAQ · Experimental Analysis · Technical Reporting</p>
+        </article>
+
+        <article id="exp-ops" class="scroll-mt-24 border border-hairline bg-surface/50 p-7 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+            <h2 class="text-2xl font-bold text-navy">Student STEM Club &amp; Customer-Facing Roles</h2>
+            <span class="font-mono text-xs text-slate-500">Prior</span>
+          </div>
+          <p class="text-sm font-semibold text-rust mb-4">STEM Club Co-Lead · Jollibee &amp; City Market</p>
+          <ul class="space-y-2.5 text-[15px] text-slate-700 list-disc list-inside mb-6">
+            <li>Organized hands-on STEM build sessions and mentored students in CAD and prototyping.</li>
+            <li>Delivered reliable, fast service in high-volume retail and food-service environments.</li>
+          </ul>
+          <p class="font-mono text-xs text-slate-500 pt-4 border-t border-hairline"><strong class="text-navy">Tools:</strong> Leadership · Operations · Communication</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-navy text-white border-t border-white/10 py-10 px-5 sm:px-8 text-xs text-white/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 font-mono">
+      <span>© 2026 Sean Issel B. Moises</span>
+      <div class="flex gap-5">
+        <a href="./index.html" class="hover:text-rust">index.html</a>
+        <a href="./experience.html" class="text-rust">experience.html</a>
+        <a href="./projects.html" class="hover:text-rust">projects.html</a>
+        <a href="./certifications.html" class="hover:text-rust">certifications.html</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let fxOn = true;
+    document.getElementById('effects-toggle').addEventListener('click', () => {
+      fxOn = !fxOn;
+      document.body.classList.toggle('effects-off', !fxOn);
+      document.getElementById('effects-label').textContent = fxOn ? 'ON' : 'OFF';
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+    const links = Array.from(document.querySelectorAll('[data-rail]'));
+    const targets = links.map(l => document.getElementById(l.dataset.rail)).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let cur = targets[0]?.id;
+      targets.forEach(t => { if (window.scrollY + 160 >= t.offsetTop) cur = t.id; });
+      links.forEach(l => l.classList.toggle('active', l.dataset.rail === cur));
+    }, { passive: true });
+  </script>
+</body>
+</html>
